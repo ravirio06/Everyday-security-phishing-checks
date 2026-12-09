@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Everyday Security &amp; Phishing Checks — Milestone 2 Report</title>
+  <style>
+    :root {
+      --bg: #070d1a;
+      --surface: #0f172a;
+      --surface-alt: #131f38;
+      --border: rgba(148, 163, 184, 0.2);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --indigo: #818cf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 15% 10%, rgba(34, 211, 238, 0.09), transparent 40%),
+                  radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.09), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 32px 18px 64px;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.94), rgba(10, 17, 34, 0.96));
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      border-radius: 16px;
+      padding: 28px 30px;
+      margin-bottom: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--cyan); background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: #f8fafc; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.98rem; max-width: 780px; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; align-items: center;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 15px; border-radius: 10px; font-size: 0.86rem; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05); color: #f8fafc; transition: 0.2s ease;
+    }
+    .btn:hover { border-color: var(--cyan); background: rgba(34, 211, 238, 0.12); }
+    .btn-primary {
+      background: linear-gradient(135deg, #06b6d4, #6366f1); border-color: transparent;
+    }
+    .dummy-banner {
+      background: rgba(251, 191, 36, 0.09); border: 1px solid rgba(251, 191, 36, 0.32);
+      color: #fde68a; border-radius: 12px; padding: 12px 16px; margin-bottom: 26px;
+      font-size: 0.88rem;
+    }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
+      margin: 28px 0 14px;
+    }
+    .section-head h2 { font-size: 1.32rem; color: #f8fafc; }
+    .section-head span { font-size: 0.82rem; color: var(--cyan); font-family: ui-monospace, Consolas, monospace; }
+
+    .messages-grid { display: grid; gap: 18px; }
+    .msg-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+    .msg-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border);
+    }
+    .msg-channel { font-weight: 700; color: #f8fafc; font-size: 0.96rem; }
+    .badge-warn {
+      font-size: 0.74rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      color: #fda4af; background: rgba(251, 113, 133, 0.14); border: 1px solid rgba(251, 113, 133, 0.35);
+    }
+    .msg-body { padding: 18px; display: grid; gap: 14px; }
+    .mock-preview {
+      background: #091020; border: 1px dashed rgba(148, 163, 184, 0.3);
+      border-radius: 10px; padding: 14px 16px;
+      font-family: ui-monospace, Consolas, monospace; font-size: 0.84rem; color: #cbd5e1;
+    }
+    .mock-meta { color: var(--muted); font-size: 0.78rem; margin-bottom: 8px; line-height: 1.5; }
+    .highlight-flag {
+      background: rgba(251, 113, 133, 0.18); color: #fecdd3;
+      padding: 1px 5px; border-radius: 4px; border-bottom: 1px solid var(--rose);
+    }
+    .analysis-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .analysis-box {
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px;
+    }
+    .analysis-box h3 {
+      font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;
+    }
+    .h-flag { color: var(--rose); }
+    .h-uncert { color: var(--amber); }
+    .analysis-box p { font-size: 0.88rem; color: #cbd5e1; }
+
+    .checklist-card {
+      background: var(--surface); border: 1px solid rgba(52, 211, 153, 0.25);
+      border-radius: 14px; padding: 20px; display: grid; gap: 12px;
+    }
+    .check-progress {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.86rem; color: var(--emerald); font-weight: 600; padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 14px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border);
+      cursor: pointer; transition: 0.2s ease;
+    }
+    .check-item:hover { border-color: rgba(52, 211, 153, 0.4); }
+    .check-item input {
+      margin-top: 4px; width: 17px; height: 17px; accent-color: #10b981; cursor: pointer; flex-shrink: 0;
+    }
+    .check-item.done { border-color: rgba(52, 211, 153, 0.45); background: rgba(16, 185, 129, 0.08); }
+    .check-title { font-weight: 700; color: #f8fafc; font-size: 0.95rem; margin-bottom: 2px; }
+    .check-desc { font-size: 0.86rem; color: var(--muted); }
+    .screenshot-box {
+      margin-top: 22px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; text-align: center;
+    }
+    .screenshot-box img {
+      max-width: 100%; border-radius: 10px; border: 1px solid var(--border);
+    }
+    footer {
+      margin-top: 28px; text-align: center; color: var(--muted); font-size: 0.82rem;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+    @media print {
+      body { background: #fff; color: #0f172a; padding: 10px; }
+      .hero, .msg-card, .checklist-card, .analysis-box, .mock-preview {
+        background: #fff !important; color: #0f172a !important; border-color: #cbd5e1 !important; box-shadow: none !important;
+      }
+      .subtitle, .check-desc, .analysis-box p { color: #334155 !important; }
+      .toolbar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="pill">Milestone 2 of 5 &bull; View-Only Security Report</div>
+      <h1>Everyday Security &amp; Phishing Checks</h1>
+      <p class="subtitle">
+        Analysis of three fictional suspicious messages (identifying red flags and explaining uncertainty before verification) paired with a five-action personal security checklist.
+      </p>
+      <div class="toolbar">
+        <a class="btn btn-primary" href="https://github.com/ravirio06/everyday-security-phishing-checks" target="_blank" rel="noopener noreferrer">View GitHub Repository</a>
+        <button class="btn" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </header>
+
+    <div class="dummy-banner">
+      <strong>Dummy Data Notice:</strong> All addresses (<code>@example.edu</code>), domains (<code>.example</code>), phone numbers (<code>+1-555-0148</code>), names, and card numbers (<code>****0000</code>) below are fictional placeholder values created safely for demonstration.
+    </div>
+
+    <div class="section-head">
+      <h2>Part 1 — Three Fictional Messages &amp; Uncertainty Analysis</h2>
+      <span>3 Scenarios Reviewed</span>
+    </div>
+
+    <div class="messages-grid">
+      <article class="msg-card">
+        <div class="msg-bar">
+          <div class="msg-channel">Message 1 &mdash; Fictional University IT Suspension Email</div>
+          <span class="badge-warn">Red Flag: Lookalike Domain + Urgency</span>
+        </div>
+        <div class="msg-body">
+          <div class="mock-preview">
+            <div class="mock-meta">
+              <strong>From:</strong> IT Helpdesk &lt;<span class="highlight-flag">it-support@campus-portal-verify.example</span>&gt;<br>
+              <strong>To:</strong> alex.student@example.edu &nbsp;|&nbsp; <strong>Subject:</strong> URGENT: Verify Campus Account Within 2 Hours
+            </div>
+            "Unusual sign-in detected on your student portal. Click <span class="highlight-flag">https://campus-portal-verify.example/login-reset</span> within 2 hours to confirm your password or your account will be suspended."
+          </div>
+          <div class="analysis-cols">
+            <div class="analysis-box">
+              <h3 class="h-flag">Suspicious Feature</h3>
+              <p><strong>Mismatched external domain &amp; artificial countdown:</strong> The domain <code>campus-portal-verify.example</code> does not match the school's real <code>example.edu</code> domain, and the 2-hour threat urges hasty credential entry.</p>
+            </div>
+            <div class="analysis-box">
+              <h3 class="h-uncert">Why Uncertainty Exists &amp; Safe Check</h3>
+              <p>Universities occasionally use external vendors for alerts, and email display names can be spoofed. Text alone cannot prove legitimacy until you check mail authentication headers (SPF/DKIM) or open the official student portal via a saved bookmark.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="msg-card">
+        <div class="msg-bar">
+          <div class="msg-channel">Message 2 &mdash; Fictional Bank Fraud SMS Alert</div>
+          <span class="badge-warn">Red Flag: Plain HTTP Action Link</span>
+        </div>
+        <div class="msg-body">
+          <div class="mock-preview">
+            <div class="mock-meta">
+              <strong>SMS From:</strong> +1-555-0148 (Demo Carrier) &nbsp;|&nbsp; <strong>To:</strong> +1-555-0199
+            </div>
+            "DemoBank Alert: Card ending ****0000 charged $418.90 at ELECTRO-HUB. Did not authorize? Tap <span class="highlight-flag">http://demobank-secure.example/confirm?id=99102</span> to cancel now."
+          </div>
+          <div class="analysis-cols">
+            <div class="analysis-box">
+              <h3 class="h-flag">Suspicious Feature</h3>
+              <p><strong>Unsolicited unencrypted link to an unofficial host:</strong> Routing a user to <code>http://demobank-secure.example</code> to "cancel" a $418.90 charge is a classic smishing lure designed to steal logins or OTP codes.</p>
+            </div>
+            <div class="analysis-box">
+              <h3 class="h-uncert">Why Uncertainty Exists &amp; Safe Check</h3>
+              <p>Legitimate banks also send automated fraud SMS alerts, making recipients anxious about missing a real charge. Because SMS caller IDs can be spoofed, verify only by opening your official banking app or calling the number on the back of your card.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="msg-card">
+        <div class="msg-bar">
+          <div class="msg-channel">Message 3 &mdash; Fictional Colleague File-Share Chat DM</div>
+          <span class="badge-warn">Red Flag: Double Extension + Guest Sign-In</span>
+        </div>
+        <div class="msg-body">
+          <div class="mock-preview">
+            <div class="mock-meta">
+              <strong>Chat From:</strong> Jordan Lee <span class="highlight-flag">(External Guest)</span> &nbsp;|&nbsp; <strong>Channel:</strong> Direct Message
+            </div>
+            "Hey, quick check &mdash; can you review <span class="highlight-flag">Q4_Roster_Summary.pdf.html</span> before 4 PM? Sign in here: <span class="highlight-flag">https://docs-preview-auth.example/view?doc=0042</span>"
+          </div>
+          <div class="analysis-cols">
+            <div class="analysis-box">
+              <h3 class="h-flag">Suspicious Feature</h3>
+              <p><strong>Double file extension (<code>.pdf.html</code>) &amp; third-party auth link:</strong> Disguising an HTML login trap as a PDF alongside an <code>External Guest</code> account badge indicates likely credential phishing.</p>
+            </div>
+            <div class="analysis-box">
+              <h3 class="h-uncert">Why Uncertainty Exists &amp; Safe Check</h3>
+              <p>A coworker could legitimately share a report from an unfamiliar tool or external guest workspace, or their account could be impersonated. Confirm via a separate trusted channel (voice call or verified staff directory) before opening.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="section-head">
+      <h2>Part 2 — Five-Action Personal-Security Checklist</h2>
+      <span>Passwords &bull; MFA &bull; Updates &bull; Links &bull; Recovery</span>
+    </div>
+
+    <section class="checklist-card" id="checklist">
+      <div class="check-progress">
+        <span>Interactive Personal Hygiene Verification</span>
+        <span id="progress-label">0 / 5 checked</span>
+      </div>
+
+      <label class="check-item">
+        <input type="checkbox" />
+        <div>
+          <div class="check-title">1. Unique Passwords</div>
+          <div class="check-desc">Generate and store unique 14+ character passwords in a password manager for every account so a single leak cannot cascade across banking, email, or GitHub.</div>
+        </div>
+      </label>
+
+      <label class="check-item">
+        <input type="checkbox" />
+        <div>
+          <div class="check-title">2. Multi-Factor Authentication (MFA)</div>
+          <div class="check-desc">Enable app-based TOTP or hardware/passkey MFA on email, banking, cloud, and developer accounts; avoid SMS-only fallback where stronger options exist.</div>
+        </div>
+      </label>
+
+      <label class="check-item">
+        <input type="checkbox" />
+        <div>
+          <div class="check-title">3. Software &amp; Device Updates</div>
+          <div class="check-desc">Turn on automatic security updates for operating systems, web browsers, mobile apps, and firmware, and remove unused extensions promptly.</div>
+        </div>
+      </label>
+
+      <label class="check-item">
+        <input type="checkbox" />
+        <div>
+          <div class="check-title">4. Link &amp; Sender Checks</div>
+          <div class="check-desc">Inspect full registrable domains and HTTPS status before interacting, and access sensitive accounts via bookmarks or official apps instead of message links.</div>
+        </div>
+      </label>
+
+      <label class="check-item">
+        <input type="checkbox" />
+        <div>
+          <div class="check-title">5. Account Recovery Readiness</div>
+          <div class="check-desc">Keep recovery email/phone numbers current and store offline backup MFA recovery codes safely so a lost phone never causes permanent lockout.</div>
+        </div>
+      </label>
+    </section>
+
+    <div class="section-head">
+      <h2>Part 3 — Dummy-Value Visual Evidence</h2>
+      <span>No Real Credentials Exposed</span>
+    </div>
+
+    <div class="screenshot-box">
+      <img src="assets/dummy_phishing_examples.png" alt="Annotated dummy phishing examples showing safe placeholder values" />
+    </div>
+
+    <footer>
+      Ravinithishkumar S &bull; Everyday Security and Phishing Checks &bull;
+      <a href="https://github.com/ravirio06/everyday-security-phishing-checks" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+    </footer>
+  </div>
+
+  <script>
+    const boxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+    const label = document.getElementById('progress-label');
+    function syncChecklist() {
+      let checked = 0;
+      boxes.forEach(b => {
+        b.closest('.check-item').classList.toggle('done', b.checked);
+        if (b.checked) checked++;
+      });
+      label.textContent = `${checked} / ${boxes.length} checked`;
+    }
+    boxes.forEach(b => b.addEventListener('change', syncChecklist));
+  </script>
+</body>
+</html>
