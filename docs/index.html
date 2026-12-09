@@ -134,6 +134,18 @@
     .check-item.done { border-color: rgba(52, 211, 153, 0.45); background: rgba(16, 185, 129, 0.08); }
     .check-title { font-weight: 700; color: #f8fafc; font-size: 0.95rem; margin-bottom: 2px; }
     .check-desc { font-size: 0.86rem; color: var(--muted); }
+    .matrix-table {
+      width: 100%; border-collapse: collapse; margin-top: 8px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      font-size: 0.86rem;
+    }
+    .matrix-table th, .matrix-table td {
+      padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border);
+    }
+    .matrix-table th {
+      background: rgba(34, 211, 238, 0.08); color: var(--cyan); font-size: 0.78rem;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
     .screenshot-box {
       margin-top: 22px; background: var(--surface); border: 1px solid var(--border);
       border-radius: 14px; padding: 16px; text-align: center;
@@ -164,7 +176,7 @@
         Analysis of three fictional suspicious messages (identifying red flags and explaining uncertainty before verification) paired with a five-action personal security checklist.
       </p>
       <div class="toolbar">
-        <a class="btn btn-primary" href="https://github.com/ravirio06/everyday-security-phishing-checks" target="_blank" rel="noopener noreferrer">View GitHub Repository</a>
+        <a class="btn btn-primary" href="https://github.com/ravirio06/Everyday-security-phishing-checks" target="_blank" rel="noopener noreferrer">View GitHub Repository</a>
         <button class="btn" onclick="window.print()">Print / Save PDF</button>
       </div>
     </header>
@@ -309,6 +321,38 @@
     </section>
 
     <div class="section-head">
+      <h2>Out-of-Band Safe Verification Matrix</h2>
+      <span>Verify Independently Before Clicking</span>
+    </div>
+
+    <table class="matrix-table">
+      <thead>
+        <tr>
+          <th>Channel</th>
+          <th>Typical Warning Sign</th>
+          <th>Safe Verification Method</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Email</strong></td>
+          <td>Mismatched sender domain, urgent deadline</td>
+          <td>Open a saved bookmark in a new tab instead of clicking email links.</td>
+        </tr>
+        <tr>
+          <td><strong>SMS / Text</strong></td>
+          <td>Plain <code>http://</code> link, urgent card alert</td>
+          <td>Open the official bank app directly or call the number on the card back.</td>
+        </tr>
+        <tr>
+          <td><strong>Workplace Chat</strong></td>
+          <td><code>External Guest</code> tag, <code>.pdf.html</code> file</td>
+          <td>Confirm via voice call or official staff directory before opening.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="section-head">
       <h2>Part 3 — Dummy-Value Visual Evidence</h2>
       <span>No Real Credentials Exposed</span>
     </div>
@@ -319,7 +363,7 @@
 
     <footer>
       Ravinithishkumar S &bull; Everyday Security and Phishing Checks &bull;
-      <a href="https://github.com/ravirio06/everyday-security-phishing-checks" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+      <a href="https://github.com/ravirio06/Everyday-security-phishing-checks" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
     </footer>
   </div>
 
