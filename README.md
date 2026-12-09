@@ -50,6 +50,12 @@
 | **4** | **Link Checks** | Inspect the full registrable domain before clicking, verify `https://` + exact spelling, and open sensitive portals via bookmarks or official apps rather than message links. |
 | **5** | **Recovery** | Set up verified recovery contacts, store printed/offline MFA backup recovery codes securely, and test recovery paths periodically so losing a phone never causes permanent lockout. |
 
+### Out-of-Band Verification Matrix
+- **Email alerts:** Verify sender headers and navigate manually via saved bookmarks rather than email buttons.
+- **SMS alerts:** Confirm transaction alerts inside the official bank app or by calling the number on the card back.
+- **Chat file links:** Verify double extensions (`.pdf.html`) or `External Guest` requests via voice call or internal directory.
+- **Full printable checklist:** See [report/checklist.md](report/checklist.md).
+
 ---
 
 ## Visual Preview (Dummy Data Only)
