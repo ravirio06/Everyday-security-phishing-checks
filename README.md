@@ -1,7 +1,7 @@
 # Milestone 2 — Everyday Security and Phishing Checks
 
-**Live View-Only Report & Checklist:** https://ravirio06.github.io/everyday-security-phishing-checks/  
-**Repository:** https://github.com/ravirio06/everyday-security-phishing-checks
+**Live View-Only Report & Checklist:** https://ravirio06.github.io/Everyday-security-phishing-checks/  
+**Repository:** https://github.com/ravirio06/Everyday-security-phishing-checks
 
 > All examples, domains (`.example`), phone numbers (`+1-555-01xx`), emails (`@example.edu`), and card digits (`****0000`) in this project use **100% fictional dummy values** for safe educational demonstration.
 
